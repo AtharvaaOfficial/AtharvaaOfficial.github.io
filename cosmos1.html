@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atharvaa — Cosmic Intelligence Archive</title>
+
+    <!-- Google Fonts & Tailwind CSS CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        voidBlack: '#020204',
+                        cosmicGlow: '#00f0ff',
+                        nebulaViolet: '#8b5cf6',
+                        dustGold: '#f59e0b',
+                        glassBg: 'rgba(10, 10, 18, 0.65)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #020204;
+            color: #94a3b8;
+            overflow-x: hidden;
+        }
+
+        /* Continuous Accretion Disk Rotation */
+        @keyframes rotateAccretion {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .blackhole-ring {
+            background: radial-gradient(circle, transparent 40%, rgba(139, 92, 246, 0.15) 50%, rgba(0, 240, 255, 0.35) 65%, rgba(245, 158, 11, 0.08) 78%, transparent 100%);
+            filter: blur(10px);
+            animation: rotateAccretion 25s linear infinite;
+        }
+
+        /* Celestial Glassmorphic Cards */
+        .celestial-card {
+            background: rgba(10, 10, 18, 0.65);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+            transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .celestial-card:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Nebulous Backdrop Lights */
+        .nebula-purple {
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
+        }
+
+        .nebula-cyan {
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+        }
+
+        /* Dynamic Scroll Reading Progress Indicator */
+        #scroll-progress {
+            transform-origin: 0% 50%;
+            transition: transform 0.08s ease-out;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Viewport Transition Framework for Scroll-Triggered Reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Staggered transition delay modules */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020204;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans relative">
+
+    <!-- Top Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-cosmicGlow via-nebulaViolet to-dustGold z-50 scale-x-0"></div>
+
+    <!-- Active Starfield Canvas Background -->
+    <canvas id="starfield" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Nebula Glow Effects -->
+    <div class="absolute top-0 left-1/4 w-[600px] h-[600px] nebula-purple rounded-full blur-[100px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-[20%] right-1/4 w-[500px] h-[500px] nebula-cyan rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Cosmic Header Navigation -->
+    <header class="sticky top-0 z-40 w-full bg-voidBlack/70 backdrop-blur-md border-b border-white/[0.03]">
+        <div class="max-w-4xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-mono text-xs tracking-[0.25em] text-white font-bold flex items-center gap-2.5">
+                <i data-lucide="orbit" class="w-4 h-4 text-cosmicGlow animate-spin" style="animation-duration: 12s"></i>
+                ATHARVAA
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-6 font-mono text-[10px] tracking-widest text-slate-500">
+                <a href="#about" class="hover:text-white transition-colors">/system</a>
+                <a href="#specs" class="hover:text-white transition-colors">/parameters</a>
+                <a href="#projects" class="hover:text-white transition-colors">/orbits</a>
+                <a href="#pathway" class="hover:text-white transition-colors">/spacetime</a>
+                <a href="#contact" class="hover:text-white transition-colors">/telemetry</a>
+            </nav>
+
+            <a href="mailto:atharvaa.vgiri@gmail.com" class="font-mono text-[10px] px-4 py-2 rounded border border-white/10 bg-white/[0.02] text-white hover:border-cosmicGlow/40 hover:bg-cosmicGlow/5 transition-all flex items-center gap-1.5">
+                <i data-lucide="radio" class="w-3.5 h-3.5 text-cosmicGlow animate-pulse"></i> TRANSMIT
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Command Deck -->
+    <main class="max-w-4xl mx-auto px-6 py-20 space-y-36 relative z-10">
+
+        <!-- Hero: Event Horizon / Accretion Singularity -->
+        <section id="about" class="flex flex-col md:flex-row md:items-center justify-between gap-12 pt-8 scroll-reveal">
+            <div class="space-y-6 md:max-w-lg">
+                <!-- Mission Motto Status -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-white/[0.02] border border-white/[0.05] text-[10px] font-mono tracking-widest text-slate-400">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-dustGold animate-pulse"></i>
+                    <span>MOTTO: <span class="text-white italic">"Ergebnisse statt Flair"</span></span>
+                </div>
+
+                <div class="space-y-2">
+                    <h1 class="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+                        Atharvaa
+                    </h1>
+                    <p class="font-mono text-xs text-cosmicGlow uppercase tracking-[0.25em]">
+                        Cosmophile // Creator // Innovator 
+                    </p>
+                </div>
+
+                <p class="text-sm md:text-base text-slate-400 leading-relaxed font-light">
+                    Observing computational landscapes through a stellar lens. Intrigued by the silent probabilities of extraterrestrial intelligence, the dynamics of alien evolutionary structures, and the mathematical beauty of black hole horizons. Leveraging AI and custom-built systems to explore unmapped territory.
+                </p>
+
+                <!-- Active Task Matrix Card -->
+                <div class="celestial-card p-5 rounded-lg border-l-2 border-l-cosmicGlow space-y-2">
+                    <div class="flex items-center justify-between font-mono text-[9px] tracking-widest text-slate-500">
+                        <span>// ACTIVE COGNITIVE TASK</span>
+                        <span class="text-cosmicGlow flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cosmicGlow animate-ping"></span> IN EXECUTION
+                        </span>
+                    </div>
+                    <p class="text-sm font-mono text-white">
+                        building a system to find and model exoplanets faster
+                    </p>
+                </div>
+            </div>
+
+            <!-- Accretion Disk / Event Horizon Graphic -->
+            <div id="blackhole-container" class="relative w-64 h-64 mx-auto md:mx-0 flex items-center justify-center shrink-0 select-none transition-transform duration-75">
+                <div id="blackhole-ring" class="absolute inset-0 blackhole-ring rounded-full"></div>
+                <!-- Black Hole Singularity Core -->
+                <div class="w-24 h-24 bg-voidBlack border border-white/[0.04] shadow-[0_0_35px_rgba(139,92,246,0.4)] rounded-full flex flex-col items-center justify-center z-10">
+                    <i data-lucide="satellite" class="w-5 h-5 text-white/40 animate-bounce mb-1"></i>
+                    <span class="font-mono text-[8px] font-bold text-white tracking-widest uppercase">Singularity</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Functional Dimensions: Specializations -->
+        <section id="specs" class="space-y-8">
+            <div class="space-y-1 scroll-reveal">
+                <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest">// ANOMALIES & PARAMETERS</span>
+                <h2 class="text-xl md:text-2xl font-bold text-white tracking-wider">Functional Specializations</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Spec 1: AI -->
+                <div class="celestial-card p-6 rounded-lg space-y-4 scroll-reveal delay-100">
+                    <div class="w-10 h-10 rounded-full bg-white/[0.02] border border-white/10 flex items-center justify-center text-cosmicGlow">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-mono text-xs text-white uppercase font-bold tracking-wider">AI Usage To Full Extent</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed font-light">
+                        Engineering advanced autonomous workflows, prompting schemas, and deploying deep artificial intelligence agents to maximize logical yield.
+                    </p>
+                </div>
+
+                <!-- Spec 2: Python -->
+                <div class="celestial-card p-6 rounded-lg space-y-4 scroll-reveal delay-200">
+                    <div class="w-10 h-10 rounded-full bg-white/[0.02] border border-white/10 flex items-center justify-center text-dustGold">
+                        <i data-lucide="binary" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-mono text-xs text-white uppercase font-bold tracking-wider">Python Hands On</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed font-light">
+                        Architecting clean backend computational algorithms, task scripts, data scrapers, and automated neural interface APIs.
+                    </p>
+                </div>
+
+                <!-- Spec 3: Frontend -->
+                <div class="celestial-card p-6 rounded-lg space-y-4 scroll-reveal delay-300">
+                    <div class="w-10 h-10 rounded-full bg-white/[0.02] border border-white/10 flex items-center justify-center text-nebulaViolet">
+                        <i data-lucide="galaxy" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-mono text-xs text-white uppercase font-bold tracking-wider">Frontend Development</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed font-light">
+                        Designing responsive, high-end visual pipelines and obsidian user environments structured for maximum telemetry and zero clutter.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orbital Archives: Projects -->
+        <section id="projects" class="space-y-8">
+            <div class="flex items-end justify-between scroll-reveal">
+                <div class="space-y-1">
+                    <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest">// FLIGHT PATH MATRIX</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white tracking-wider">Stellar Archives</h2>
+                </div>
+                <span class="font-mono text-[9px] text-slate-500">// 04 ORBITS ACTIVE</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Flagship Orbit -->
+                <div class="celestial-card p-6 rounded-lg space-y-6 flex flex-col justify-between border-l-2 border-l-cosmicGlow scroll-reveal delay-100">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-white font-mono flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cosmicGlow animate-ping"></span>
+                                Brody
+                            </h3>
+                            <span class="font-mono text-[8px] border border-cosmicGlow/30 px-2 py-0.5 rounded text-cosmicGlow bg-cosmicGlow/5">ORBITING</span>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed font-light">
+                            A Friendly Ai That Will Help Me Manage My Personal Life Leading To High Productivity                        </p>
+                    </div>
+                    <div class="font-mono text-[9px] text-slate-500 flex flex-wrap gap-2">
+                        <span class="bg-white/[0.02] px-2.5 py-1 rounded border border-white/[0.05]">Python + Frontend </span>
+                        <span class="bg-white/[0.02] px-2.5 py-1 rounded border border-white/[0.05]">Autonomous Agentic Flow</span>
+                    </div>
+                </div>
+
+                <!-- Project Placeholder 02 -->
+                <div class="celestial-card p-6 rounded-lg space-y-6 flex flex-col justify-between border-dashed border-white/10 scroll-reveal delay-200">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-400 font-mono"> HomeHunter </h3>
+                            <span class="font-mono text-[8px] border border-white/5 px-2 py-0.5 rounded text-slate-600"> IDEA </span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed font-light">
+                            An AI Based System which Will Meticulously Find Exoplanets based on hundreds of samples and Brightness Of Star Data
+                        </p>
+                    </div>
+                    <div class="font-mono text-[9px] text-slate-600">
+                        AI / Model Engineering
+                    </div>
+                </div>
+                <!-- Project Placeholder 02 -->
+                <div class="celestial-card p-6 rounded-lg space-y-6 flex flex-col justify-between border-dashed border-white/10 scroll-reveal delay-200">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-400 font-mono"> GamiPi </h3>
+                            <span class="font-mono text-[8px] border border-white/5 px-2 py-0.5 rounded text-slate-600"> Completed/Old </span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed font-light">
+                            A Tool To Gamify your studies so that you can learn easily
+                        </p>
+                    </div>
+                    <div class="font-mono text-[9px] text-slate-600">
+                        AI / Frontend
+                    </div>
+                </div>
+
+
+                            </div>
+        </section>
+
+        <!-- Spacetime Chronology: Timeline -->
+        <section id="pathway" class="space-y-8">
+            <div class="space-y-1 scroll-reveal">
+                <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest">// SPACETIME PROGRESSION</span>
+                <h2 class="text-xl md:text-2xl font-bold text-white tracking-wider">Milestone Chronology</h2>
+            </div>
+
+            <div class="space-y-8 relative border-l border-white/[0.05] pl-6 ml-2">
+                <!-- Node 1: Current -->
+                <div class="space-y-2 relative scroll-reveal delay-100">
+                    <div class="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-cosmicGlow shadow-[0_0_10px_#00f0ff]"></div>
+                    <span class="font-mono text-[10px] text-cosmicGlow">PRESENT</span>
+                    <h3 class="text-base font-bold text-white font-mono uppercase tracking-wide">Boards Era</h3>
+                    <p class="text-xs text-slate-400 font-light max-w-2xl leading-relaxed">
+                        preparing for class 10 boards...                    </p>
+                </div>
+
+                <!-- Node 2 Placeholder -->
+                <div class="space-y-2 relative scroll-reveal delay-200">
+                    <div class="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-800"></div>
+                    <span class="font-mono text-[10px] text-slate-600">2024</span>
+                    <h3 class="text-base font-bold text-slate-500 font-mono uppercase tracking-wide">Leadership - ASPL</h3>
+                    <p class="text-xs text-slate-600 font-light max-w-2xl leading-relaxed">
+                        Became the Vice Head Of Student Council - ASPL, with a campaign that earned me more recognition than the Head Of The Council                    </p>
+                </div>
+
+                <!-- Node 3 Placeholder -->
+                <div class="space-y-2 relative scroll-reveal delay-300">
+                    <div class="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-800"></div>
+                    <span class="font-mono text-[10px] text-slate-600">2020</span>
+                    <h3 class="text-base font-bold text-slate-500 font-mono uppercase tracking-wide">Exposure</h3>
+                    <p class="text-xs text-slate-600 font-light max-w-2xl leading-relaxed">
+                        i started my content creation journey which built the exposure i have today                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connection / Telemetry Subscanners -->
+        <section id="contact" class="space-y-8">
+            <div class="space-y-1 scroll-reveal">
+                <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest">// DEEP COMM CHANNELS</span>
+                <h2 class="text-xl md:text-2xl font-bold text-white tracking-wider">Establish Contact</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+                <!-- GitHub -->
+                <a href="https://github.com/atharvaaofficial" target="_blank" rel="noopener noreferrer" class="celestial-card p-5 rounded-lg flex items-center justify-between group scroll-reveal delay-100">
+                    <div class="flex items-center gap-3 text-slate-400">
+                        <i data-lucide="github" class="w-4 h-4 text-cosmicGlow"></i>
+                        <span class="group-hover:text-white transition-colors">atharvaaofficial</span>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-600 group-hover:text-white transition-colors"></i>
+                </a>
+
+                <!-- Discord -->
+                <div class="celestial-card p-5 rounded-lg flex items-center justify-between scroll-reveal delay-200">
+                    <div class="flex items-center gap-3 text-slate-400">
+                        <i data-lucide="message-square" class="w-4 h-4 text-nebulaViolet"></i>
+                        <span>aduu.here</span>
+                    </div>
+                    <span class="text-[9px] text-cosmicGlow border border-cosmicGlow/20 bg-cosmicGlow/5 px-2.5 py-0.5 rounded uppercase tracking-wider">BEACON ONLINE</span>
+                </div>
+
+                <!-- Email -->
+                <a href="mailto:atharvaa.vgiri@gmail.com" class="celestial-card p-5 rounded-lg flex items-center justify-between group scroll-reveal delay-300">
+                    <div class="flex items-center gap-3 text-slate-400">
+                        <i data-lucide="mail" class="w-4 h-4 text-dustGold"></i>
+                        <span class="group-hover:text-white transition-colors text-ellipsis overflow-hidden">atharvaa.vgiri@gmail.com</span>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-600 group-hover:text-white transition-colors"></i>
+                </a>
+
+                <!-- Portfolio link -->
+                <a href="https://athuofficial.github.io" target="_blank" rel="noopener noreferrer" class="celestial-card p-5 rounded-lg flex items-center justify-between group scroll-reveal delay-400">
+                    <div class="flex items-center gap-3 text-slate-400">
+                        <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i>
+                        <span class="group-hover:text-white transition-colors">athuofficial.github.io</span>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-600 group-hover:text-white transition-colors"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Deep Space Telemetry Footer -->
+    <footer class="border-t border-white/[0.03] py-12 bg-voidBlack relative z-10">
+        <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] text-slate-600">
+            <div>
+                &copy; <span id="year"></span> <span class="text-white">Atharvaa</span> — <span class="text-dustGold italic">"Ergebnisse statt Flair"</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-cosmicGlow animate-pulse"></span>
+                <span>DEEP SPACE TELEMETRY STEADY</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Animation and Physics Script Systems -->
+    <script>
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        /* -------------------------------------------------------------
+           1. INTERSECTION OBSERVER FOR VISUAL ENTRANCE REVEAL
+        ------------------------------------------------------------- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        /* -------------------------------------------------------------
+           2. REAL-TIME SCROLL PROGRESS & PARALLAX EVENT HORIZON ENGINE
+        ------------------------------------------------------------- */
+        const progressBar = document.getElementById('scroll-progress');
+        const blackholeRing = document.getElementById('blackhole-ring');
+        let lastScrollY = window.scrollY;
+        let scrollSpeed = 0;
+
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const currentScrolledPercent = (window.scrollY / windowHeight);
+            
+            // Render Progress Bar Scale
+            progressBar.style.transform = `scaleX(${currentScrolledPercent})`;
+
+            // Track instant scrolling velocity for warp effects
+            scrollSpeed = Math.abs(window.scrollY - lastScrollY);
+            lastScrollY = window.scrollY;
+
+            // Apply interactive translation on Black Hole based on scroll position
+            if (blackholeRing && window.scrollY < 1000) {
+                blackholeRing.style.transform = `rotate(${window.scrollY * 0.15}deg) scale(${1 + currentScrolledPercent * 0.12})`;
+            }
+        }, { passive: true });
+
+        /* -------------------------------------------------------------
+           3. HTML5 CANVAS VELOCITY-REACTIVE STARFIELD
+        ------------------------------------------------------------- */
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        const maxStars = 130;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < maxStars; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 1.5,
+                    opacity: Math.random(),
+                    baseSpeed: 0.05 + Math.random() * 0.1
+                });
+            }
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+
+            // Warp factor accelerates drift speed when scrolling is active
+            const speedFactorMultiplier = 1 + (scrollSpeed * 0.08);
+            scrollSpeed *= 0.93; // Graceful friction-like speed decay
+
+            for (let i = 0; i < maxStars; i++) {
+                const s = stars[i];
+                ctx.globalAlpha = s.opacity;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Drift stars with calculated speeds
+                s.y -= s.baseSpeed * speedFactorMultiplier;
+                if (s.y < 0) {
+                    s.y = canvas.height;
+                    s.x = Math.random() * canvas.width;
+                }
+
+                // Natural, organic sparkle twinkling
+                s.opacity += (Math.random() - 0.5) * 0.04;
+                if (s.opacity < 0.15) s.opacity = 0.15;
+                if (s.opacity > 0.85) s.opacity = 0.85;
+            }
+
+            requestAnimationFrame(drawStars);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawStars();
+    </script>
+</body>
+</html>
